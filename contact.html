@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Math Solver</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ===================== Reset & Base ===================== */
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+    body { background:#f8f8f8; color:#333; line-height:1.6; }
+
+    /* ===================== Container ===================== */
+    .container { max-width: 900px; margin: auto; padding: 20px; }
+
+    h1, h2 { color: #1e3a8a; margin-bottom: 15px; }
+    p { margin-bottom: 15px; }
+
+    /* ===================== Header ===================== */
+    header { background: #1e3a8a; color: #fff; padding: 30px 0; text-align: center; }
+    header h1 { font-size: 2.5rem; }
+    header p { font-size: 1.2rem; margin-top: 10px; }
+
+    /* ===================== Sections ===================== */
+    section { background: #fff; margin: 20px 0; padding: 30px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+    /* ===================== Contact Form ===================== */
+    form { display: flex; flex-direction: column; gap: 15px; }
+    input, textarea { padding: 12px; border: 1px solid #ccc; border-radius: 8px; width: 100%; }
+    textarea { resize: vertical; min-height: 120px; }
+    button { padding: 12px; background:#1e3a8a; color:#fff; border:none; border-radius:8px; cursor:pointer; transition:0.3s; }
+    button:hover { background:#3b82f6; }
+
+    /* ===================== Contact Info ===================== */
+    .contact-info { display:flex; flex-direction: column; gap:10px; margin-top: 20px; }
+    .contact-info div { display:flex; align-items:center; gap:10px; }
+
+    @media(max-width:768px) {
+      .contact-info { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== Header ===================== -->
+  <header>
+    <h1>Contact Math Solver</h1>
+    <p>We are here to assist you! Reach out for support, feedback, or collaborations.</p>
+  </header>
+
+  <div class="container">
+
+    <!-- ===================== Contact Form ===================== -->
+    <section>
+      <h2>Send Us a Message</h2>
+      <form id="contactForm" onsubmit="submitForm(event)">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <p id="formStatus" style="margin-top:10px;color:green;"></p>
+    </section>
+
+    <!-- ===================== Contact Details ===================== -->
+    <section>
+      <h2>Contact Information</h2>
+      <div class="contact-info">
+        <div><strong>Name:</strong> Ali</div>
+        <div><strong>Email:</strong> <a href="mailto:techbusiness7866@gmail.com">techbusiness7866@gmail.com</a></div>
+        <div><strong>WhatsApp:</strong> <a href="https://wa.me/923001628817" target="_blank">+92 300 1628817</a></div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer style="text-align:center; margin:20px 0; font-size:0.9rem; color:#555;">
+    &copy; 2026 Math Solver. All rights reserved.
+  </footer>
+
+  <script>
+    function submitForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if(!name || !email || !message) {
+        alert('Please fill in all fields!');
+        return;
+      }
+
+      // Placeholder for real submission (email API or server)
+      console.log({name, email, message});
+      document.getElementById('formStatus').innerText = "✅ Your message has been sent successfully!";
+      document.getElementById('contactForm').reset();
+    }
+  </script>
+
+</body>
+</html>

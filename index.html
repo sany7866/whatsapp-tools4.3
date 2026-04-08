@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Helper Tool</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { font-family: Arial, sans-serif; margin:0; background:#f9f9f9; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:15px 20px; background:#004aad; color:white; }
+  header .nav-left a, header .nav-right a { color:white; text-decoration:none; font-weight:bold; margin-right:15px; cursor:pointer; }
+  header .nav-right { display:flex; align-items:center; gap:10px; }
+  .support { position:relative; }
+  .support-menu { display:none; position:absolute; top:30px; right:0; background:white; color:black; border:1px solid #ccc; border-radius:5px; padding:10px; z-index:10; }
+  .support-menu a { display:block; margin:5px 0; text-decoration:none; color:black; cursor:pointer; }
+  .main { display:flex; min-height:calc(100vh - 60px); }
+  .sidebar { width:220px; background:#eee; padding:15px; }
+  .sidebar h4 { margin-top:20px; margin-bottom:10px; }
+  .sidebar button { width:100%; margin:8px 0; padding:10px; border:none; background:#4CAF50; color:white; border-radius:6px; cursor:pointer; text-align:left; }
+  .sidebar button.locked { background:#ccc; cursor:not-allowed; }
+  .content { flex:1; padding:20px; background:#f9f9f9; }
+  footer { text-align:center; padding:15px; background:#222; color:white; }
+  footer a { color:#ddd; margin:0 5px; text-decoration:none; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-left">
+    <a onclick="goHome()">Home</a>
+    <a onclick="goAbout()">About</a>
+    <a onclick="goContact()">Contact</a>
+  </div>
+  <div class="nav-right">
+    <a onclick="openSignup()">Signup</a>
+    <a onclick="openLogin()">Login</a>
+    <div class="support">
+      <a onclick="toggleSupportMenu()">Support ▼</a>
+      <div class="support-menu" id="supportMenu">
+        <a onclick="helpSupport()">Help</a>
+        <a onclick="paymentIssue()">Payment Issue</a>
+      </div>
+    </div>
+    <div id="auth-area"></div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h4>Free Tool</h4>
+    <button onclick="loadPercentageTool()">Percentage</button>
+
+    <h4>Basic Math</h4>
+    <button onclick="loadMathTool()">Math</button>
+    <button onclick="loadArithmeticTool()">Arithmetic</button>
+    <button onclick="loadGeometryTool()">Geometry</button>
+
+    <h4>Advanced</h4>
+    <button onclick="loadAlgebraAdvancedTool()">Algebra Advanced</button>
+    <button onclick="loadTrigonometryTool()">Trigonometry</button>
+    <button onclick="loadCalculusTool()">Calculus</button>
+    <button onclick="loadStatisticsTool()">Statistics</button>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <h2>Welcome to Student Helper Tool</h2>
+    <p>Learn, Solve, Practice – All in One Place</p>
+    <div id="tool-area">
+      <p>Select a tool from the sidebar to start.</p>
+    </div>
+    <p id="limitMsg" style="color:red;"></p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Student Helper Tool</p>
+  <p>
+    <a onclick="openDisclaimer()">Disclaimer</a> |
+    <a onclick="openTerms()">Terms</a> |
+    <a onclick="openPrivacy()">Privacy</a>
+  </p>
+</footer>
+
+<!-- JS FILES -->
+<script src="js/auth.js"></script>
+<script src="js/toolsControl.js"></script>
+<script src="main.js"></script>
+
+<!-- TOOLS -->
+<script src="js/percentage.js"></script>
+<script src="js/math.js"></script>
+<script src="js/arithmetic.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/algebra-advanced.js"></script>
+<script src="js/trigonometry.js"></script>
+<script src="js/calculus.js"></script>
+<script src="js/statistics.js"></script>
+
+<!-- OCR LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<!-- MAIN SCRIPT -->
+<script>
+// =====================
+// NAVIGATION BUTTONS
+// =====================
+function goHome() { alert("Home page opens here"); }
+function goAbout() { alert("About page opens here"); }
+function goContact() { alert("Contact page opens here"); }
+
+// =====================
+// SUPPORT MENU
+// =====================
+function toggleSupportMenu() {
+  const menu = document.getElementById("supportMenu");
+  menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+function helpSupport() { alert("Help page opens here"); }
+function paymentIssue() { alert("Payment issue page opens here"); }
+
+// =====================
+// FOOTER BUTTONS
+// =====================
+function openPrivacy() { alert("Privacy page opens here"); }
+function openTerms() { alert("Terms page opens here"); }
+function openDisclaimer() { alert("Disclaimer page opens here"); }
+
+// =====================
+// AUTH BUTTONS
+// =====================
+function openSignup() { alert("Signup form opens here"); }
+function openLogin() { alert("Login form opens here"); }
+function loadAuthUI() {
+  const user = getUser();
+  const auth = document.getElementById("auth-area");
+  if (user) {
+    auth.innerHTML = `<button onclick="logout()">Logout</button>`;
+  } else {
+    auth.innerHTML = `
+      <button onclick="openLogin()">Login</button>
+      <button onclick="openSignup()">Signup</button>
+    `;
+  }
+}
+window.onload = loadAuthUI;
+
+// =====================
+// TOOL LOADING FUNCTIONS
+// =====================
+function loadPercentageTool() { alert("Percentage Tool"); }
+function loadMathTool() { alert("Math Tool"); }
+function loadArithmeticTool() { alert("Arithmetic Tool"); }
+function loadGeometryTool() { alert("Geometry Tool"); }
+function loadAlgebraAdvancedTool() { alert("Advanced Algebra Tool"); }
+function loadTrigonometryTool() { alert("Trigonometry Tool"); }
+function loadCalculusTool() { alert("Calculus Tool"); }
+function loadStatisticsTool() { alert("Statistics Tool"); }
+
+// =====================
+// OPEN TOOL (FOR SIDEBAR BUTTONS)
+// =====================
+function openTool(tool) {
+  switch(tool) {
+    case 'percentage': loadPercentageTool(); break;
+    case 'math': loadMathTool(); break;
+    case 'arithmetic': loadArithmeticTool(); break;
+    case 'geometry': loadGeometryTool(); break;
+    case 'algebra-advanced': loadAlgebraAdvancedTool(); break;
+    case 'trigonometry': loadTrigonometryTool(); break;
+    case 'calculus': loadCalculusTool(); break;
+    case 'statistics': loadStatisticsTool(); break;
+    default: alert("Tool not found"); break;
+  }
+}
+</script>
+
+</body>
+</html>
